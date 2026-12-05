@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Developer Tooling Proposal — Solana Validator Health Monitor</title>
+<title>Developer Tooling Grant Proposal — Solana Validator Health Monitor</title>
 <style>
 :root{--bg:#0b0f14;--card:#121821;--fg:#e6edf3;--dim:#8b949e;--mint:#7ee787;--line:#1f2937;--warn:#ffa657}
 *{box-sizing:border-box}
@@ -24,94 +24,146 @@ hr{border:none;border-top:1px solid var(--line);margin:26px 0}
 blockquote{border-left:3px solid var(--mint);margin:14px 0;padding:2px 0 2px 14px;color:var(--dim)}
 .bar{position:sticky;top:0;background:rgba(11,15,20,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 20px;font-size:13px;color:var(--dim);z-index:9}
 </style></head><body>
-<div class="bar">Developer Tooling Proposal · Solana Foundation · $3,000</div>
-<div class="wrap"><h1>Developer Tooling Proposal — Solana Validator Health Monitor</h1>
-<p><strong>Applicant:</strong> Agil Bayu Sagita · PT Semesta Multitekno Indonesia · Indonesia
-<strong>Requesting:</strong> $3,000 · <strong>Category:</strong> Developer Tooling
-<strong>Repository:</strong> https://github.com/agilsagita/solana-validator-health (MIT, public)
-<strong>Date:</strong> 5 December 2026</p>
+<div class="bar">Solana Foundation · Developer Tooling Proposal · $3,000</div>
+<div class="wrap"><h1>Developer Tooling Grant Proposal</h1>
+<p><strong>Solana Foundation — Application</strong></p>
+<p>Project / Tool Name: <strong>Solana Validator Health Monitor</strong>
+Date: 5 December 2026</p>
 <hr />
-<h2>1. Summary</h2>
-<p>A zero-dependency Python tool that turns Solana's public JSON-RPC into validator health intelligence:
-delinquency, stake concentration, commission distribution, and the aggregate figures that no existing
-dashboard publishes. Output as human-readable text, machine-readable JSON/CSV, or a static HTML dashboard.</p>
-<p>The working prototype is already public and running against mainnet. This proposal funds the two
-remaining milestones: cross-epoch time series and Indonesian-language adoption.</p>
-<h2>2. Problem</h2>
-<p>A Solana delegator must answer three questions before staking: is this validator reliable, what does it
-actually charge, and is the network's stake dangerously concentrated?</p>
-<p>Existing tools answer the first question well. <strong>stakewiz.com</strong> is the strongest validator dashboard —
-commission, APY, score, rank per validator, free and well maintained. <strong>validators.app</strong> provides
-directory and latency data. Solana Beach and Explorer provide read-only listings.</p>
-<p>What none of them publish:</p>
-<table>
-<thead>
-<tr>
-<th>Missing</th>
-<th>Why it matters</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Aggregate count of validators at 100% commission</td>
-<td>Today: 63 validators. Delegators there earn nothing and receive no warning.</td>
-</tr>
-<tr>
-<td>Aggregate stake sitting in those validators</td>
-<td>Determines how much yield is silently lost network-wide.</td>
-</tr>
-<tr>
-<td>Stake concentration as a single number (n validators control X%)</td>
-<td>Today: 18 validators control 33% of stake. Needed for decentralization monitoring.</td>
-</tr>
-<tr>
-<td>Machine-readable output for automation</td>
-<td>Dashboards are for humans reading a page; operations need a cron job and an alert.</td>
-</tr>
-<tr>
-<td>Localized explanation (Indonesian)</td>
-<td>An active Solana community with essentially no material on validator economics in its own language.</td>
-</tr>
-</tbody>
-</table>
-<p>The gap is not per-validator presentation. The gap is <strong>aggregation, automation, and localization</strong>.</p>
-<h2>3. Architecture</h2>
-<pre><code>                    public JSON-RPC (no API key, no cost)
-                                  |
-        getHealth · getSlot · getEpochInfo · getVoteAccounts
-                                  |
-                    +-------------v-------------+
-                    |   validator_health.py     |   230 lines, Python stdlib only
-                    |   rpc()      retry/backoff|
-                    |   concentration()         |
-                    |   analyze()  -&gt; 24 metrics|
-                    +-------------+-------------+
-                                  |
-              +-------------------+-------------------+
-              |                   |                   |
-          text report          JSON (schema)      HTML dashboard
-        paste into TG/DC      feed monitoring     static, no server
-</code></pre>
-<p>Design constraints, deliberately chosen:</p>
+<h2>1. Applicant Information</h2>
+<p><strong>Project / Tool Name</strong>
+Solana Validator Health Monitor</p>
+<p><strong>Applicant / Organization</strong>
+Agil Bayu Sagita — PT Semesta Multitekno Indonesia</p>
+<p><strong>Primary Contact</strong>
+Agil Bayu Sagita — agilbayusagita@gmail.com — GitHub: agilsagita</p>
+<p><strong>Total Amount Requested (USD)</strong>
+$3,000</p>
+<p><strong>Relevant Experience &amp; Track Record</strong></p>
+<p>I operate production network monitoring for a living. As founder of PT Semesta Multitekno Indonesia I run
+an internet service provider across Banyuwangi, Bali and Palembang: MikroTik RouterOS, ZTE GPON OLT,
+WireGuard tunnels, and a home-grown anomaly-detection daemon that polls every 30 seconds and reports to
+four operations groups four times a day. That system has one non-negotiable rule: zero false positives. An
+alarm that cries wolf gets ignored, and then the real alarm gets ignored too.</p>
+<p>That is the discipline I brought to this project, and I proved it before applying rather than describing
+it. I wrote the tool, ran it against mainnet, wrote its tests, and published it — all before submitting
+this proposal:</p>
 <ul>
-<li><strong>No dependencies.</strong> Python standard library only. A dependency tree is the most common reason a
-  small tool stops working two years later.</li>
-<li><strong>No state required.</strong> Each run is independent. Nothing to migrate, nothing to corrupt.</li>
-<li><strong>No infrastructure.</strong> No backend, no database, no hosting bill. Runs on a laptop, a cron job, or CI.</li>
-<li><strong>Fail loud.</strong> Missing data produces a non-zero exit, never a guessed number.</li>
+<li><strong>Working tool, public, MIT:</strong> github.com/agilsagita/solana-validator-health — 230 lines, Python
+  standard library only, zero dependencies. Produces 24 metrics from public JSON-RPC.</li>
+<li><strong>Test suite:</strong> 12 offline unit tests, all passing. Covers concentration math (even distribution, single
+  dominant validator, monotonicity across thresholds, zero total), commission counting, epoch progress,
+  empty input, and text/HTML rendering.</li>
+<li><strong>Failure behaviour, tested and documented:</strong> RPC unreachable exits 1; HTTP 405 exits 1; HTTP 429 backs
+  off exponentially then exits 1. A metric that cannot be fetched is never fabricated.</li>
+<li><strong>Auditable output:</strong> every figure in this proposal reproduces with one command on any machine running
+  Python 3.</li>
 </ul>
-<h2>4. Metrics produced (24)</h2>
-<p><strong>Status</strong> — <code>generated_at</code>, <code>rpc_health</code>, <code>slot</code>, <code>epoch</code>, <code>block_height</code>, <code>slot_index</code>, <code>slots_in_epoch</code>,
-<code>epoch_progress_pct</code></p>
-<p><strong>Validators</strong> — <code>validators_active</code>, <code>validators_delinquent</code>, <code>delinquent_pct</code></p>
-<p><strong>Stake</strong> — <code>total_stake_sol</code>, <code>delinquent_stake_sol</code>, <code>delinquent_stake_pct</code>, <code>stake_for_33_pct</code>,
-<code>stake_for_50_pct</code>, <code>stake_for_66_pct</code>, <code>top10_stake_pct</code></p>
-<p><strong>Commission</strong> — <code>commission_zero</code>, <code>commission_above_10</code>, <code>commission_full</code>, <code>commission_median</code></p>
-<p><strong>Lists</strong> — <code>worst_delinquent</code> (top 5 by stake), <code>full_commission_validators</code> (top 5 by stake)</p>
+<p>Adjacent experience that transfers directly: I audit smart contracts with Foundry, including fork tests
+against live mainnet deployments. I have written and executed proof-of-concept tests against deployed
+contracts and published the results — including the negative ones where my hypothesis was wrong. I verify
+deployed bytecode against documented hashes rather than trusting documentation. Reading on-chain state
+correctly is the same skill in both places.</p>
+<p><strong>Honest note on Solana ecosystem experience:</strong> I am new to building <em>on</em> Solana. I am not new to
+operating infrastructure at production scale, and I am not going to overstate this. What I offer is a
+domain fit most applicants do not have — I spend my working life on delinquent nodes, stake distribution,
+and alert fatigue, which is exactly the problem this tool addresses on a different network.</p>
+<hr />
+<h2>2. Overview of Ecosystem Impact</h2>
+<p><strong>How is this project a public good for the Solana community?</strong></p>
+<p>It is completely public, MIT licensed, with no paid tier, no premium features held back, and no operating
+cost. There is no hosted service to shut down and no dependency tree to rot — it runs on a laptop, a cron
+job or CI, and it keeps running for anyone who forks it, permanently, including after this grant ends.</p>
+<p>The specific public good is programmatic access to stake-health data. A large share of Solana's security
+and yield depends on where stake is delegated, and that decision is made through interfaces that mostly
+show one validator at a time. The aggregate picture — how many validators are delinquent, how much stake
+sits in them, how concentrated the network is, how many validators charge commission that leaves
+delegators with nothing — is computable, but there is no open, scriptable, dependency-free way to obtain
+it.</p>
+<p>Concretely, the network today: 18 validators control 33% of the 420 million SOL staked, and 63 validators
+declare 100% commission, meaning delegators there earn nothing. Those are single numbers that no
+per-validator dashboard publishes as a figure, because dashboards are built for humans reading a page, not
+for automation.</p>
+<p>The secondary public good is educational and linguistic. The code is a readable reference implementation
+of these metrics in 230 lines of standard-library Python that other developers can learn from, and the
+Indonesian-language documentation serves a community that is otherwise unserved in its own language on
+this topic.</p>
+<p><strong>Specific benefits to Solana developers</strong></p>
+<ol>
+<li><strong>Build a staking interface without writing RPC plumbing.</strong> <code>from validator_health import analyze</code>
+   returns a plain dict of 24 metrics from a single call. A wallet, a delegation dashboard, or a Telegram
+   bot can render stake health without reimplementing <code>getVoteAccounts</code> parsing and concentration math.</li>
+<li><strong>Alert on stake health instead of eyeballing it.</strong> JSON and CSV output means an operations team can
+   diff epoch over epoch and alert on change — a delinquent validator acquiring 50,000 SOL, or the
+   concentration threshold moving. That is a monitoring primitive, not a report.</li>
+<li><strong>A worked reference for correct RPC handling.</strong> Retry with backoff, distinguishing 429 from 405 from
+   DNS failure, failing loudly instead of emitting a plausible-looking wrong number. Developers integrating
+   Solana RPC copy these patterns; getting them wrong is how silent data corruption starts.</li>
+<li><strong>Fork it and extend it.</strong> The metric layer is separated from the rendering layer, so adding a new
+   metric or a new output format is a small, obvious change. Several output formats already share one
+   <code>analyze()</code> core.</li>
+<li><strong>Reproducible figures for research and writing.</strong> Anyone analysing stake centralisation can cite
+   numbers a reader can regenerate in one command, rather than a screenshot.</li>
+</ol>
+<hr />
+<h2>3. Product Design</h2>
+<p><strong>Architecture &amp; how it works</strong></p>
+<pre><code>                public JSON-RPC (no key, no cost, no intermediary)
+                                |
+      getHealth · getSlot · getEpochInfo · getVoteAccounts
+                                |
+                 +--------------v---------------+
+                 |      validator_health.py     |   230 lines, stdlib only
+                 |  rpc()          retry/backoff|
+                 |  concentration() Nakamoto-style|
+                 |  analyze()      -&gt; 24 metrics|
+                 +--------------+---------------+
+                                |
+          +---------------------+---------------------+
+          |                     |                     |
+     text report           JSON / CSV           HTML dashboard
+   paste into TG/DC     feed monitoring/CI     static, no server
+</code></pre>
+<p>Every number derives from the node's own RPC response. There is no third-party indexer in the path, so
+nothing is trusted from an intermediary, and <code>rpc_health</code> is reported alongside the data so a degraded
+node is visible rather than silently producing a stale report.</p>
 <p>Concentration is computed by sorting activated stake descending and accumulating until the threshold is
 crossed — the standard Nakamoto-coefficient style measure. Commission counts come directly from
-<code>getVoteAccounts.current[].commission</code>, which is the on-chain value, not a scrape.</p>
-<h2>5. Verification (what a reviewer can run today)</h2>
+<code>getVoteAccounts.current[].commission</code>, the on-chain declared value, not a scrape. Delinquency comes from
+the <code>delinquent</code> set returned by the same call.</p>
+<p>Design constraints, deliberately chosen:</p>
+<ul>
+<li><strong>No dependencies.</strong> Standard library only. A dependency tree is the most common reason a small tool
+  stops working two years later.</li>
+<li><strong>No state required.</strong> Each run is independent. Nothing to migrate, nothing to corrupt.</li>
+<li><strong>No infrastructure.</strong> No backend, no database, no hosting bill.</li>
+<li><strong>Fail loud.</strong> Missing data produces a non-zero exit, never a guessed number.</li>
+</ul>
+<p><strong>Key features</strong></p>
+<ul>
+<li>24 metrics: status (8), validator counts (3), stake and concentration (7), commission distribution (4),
+  ranked lists (2).</li>
+<li>Three output formats from one analysis core: human text, machine JSON, static HTML.</li>
+<li>Retry with exponential backoff; distinguishes rate limiting from a dead endpoint.</li>
+<li>Configurable RPC via flag or <code>SOLANA_RPC</code> environment variable, so it works against a private node.</li>
+<li>12 unit tests that run offline, with no network access.</li>
+</ul>
+<p><strong>Integration into existing developer workflows</strong></p>
+<ul>
+<li><strong>As a library:</strong> import <code>analyze()</code> and render your own UI. No subprocess, no parsing text.</li>
+<li><strong>In CI or cron:</strong> run on a schedule, append to CSV, diff against the previous epoch, alert on threshold
+  breaches. Exit codes are meaningful, so a scheduler can react.</li>
+<li><strong>In an operations bot:</strong> the text reporter emits formatting that survives Telegram and Discord without
+  escape mangling.</li>
+<li><strong>In research:</strong> a single command produces citable figures anyone can regenerate.</li>
+</ul>
+<p><strong>Technology stack</strong></p>
+<p>Python 3 (standard library only — <code>urllib</code>, <code>json</code>, <code>argparse</code>, <code>statistics</code>, <code>datetime</code>). No frameworks,
+no third-party packages, no build step, no container required. The HTML dashboard is a single static file
+generated by the tool. Tests use <code>unittest</code> from the standard library. Distributed via GitHub, MIT
+licensed.</p>
+<p><strong>Proof-of-Concept</strong></p>
+<p>Live and public: <strong>https://github.com/agilsagita/solana-validator-health</strong></p>
 <p>Real output, 5 December 2026, epoch 1105:</p>
 <pre><code>Validators active    : 638
 Delinquent           : 35 (5.20%)
@@ -126,124 +178,173 @@ Commission &gt;10%      : 67
 Commission 100%      : 63
 Commission median    : 5%
 </code></pre>
-<pre><code>$ PYTHONPATH=. python3 -m unittest discover -s tests -v
-Ran 12 tests in 0.001s
-OK
-</code></pre>
-<p>Failure behaviour, tested and documented:</p>
+<hr />
+<h2>4. Budget Breakdown (Milestones)</h2>
+<h3>4a. Completed First Version (Beta) — per component</h3>
+<p>Two remaining components. The data collector and the metric core are already complete and public; these
+two turn the tool from a script into a reusable library and a monitoring primitive.</p>
+<p><strong>Component 1 — Cross-epoch time series and diff mode — $800</strong></p>
+<p><em>Beta scope.</em> Every run appends to a rolling CSV with a documented schema. A <code>--diff</code> mode compares the
+current epoch against the previous recorded one and reports change in delinquent count, total stake,
+concentration thresholds, and commission distribution.</p>
+<p><em>How the beta is tested.</em> Five new unit tests against fixture CSVs covering: normal delta, first run with
+no prior epoch (must exit non-zero, not compare against nothing), corrupted CSV (must fail and say which
+line), schema version mismatch (must refuse to silently misread old files), and a same-epoch rerun (must
+be idempotent, not double-count). Plus a 30-epoch backfill run against mainnet to confirm the schema holds
+across real data.</p>
+<p><em>Deliverable.</em> CSV with ≥30 consecutive epochs committed, <code>SCHEMA.md</code> documenting every column with its
+unit and source RPC field, and <code>--diff</code> implemented with the exit-code behaviour above.</p>
+<p><strong>Component 2 — Importable library API and machine-readable contract — $700</strong></p>
+<p><em>Beta scope.</em> Expose <code>analyze()</code> and <code>fetch_vote_accounts()</code> as a documented importable API so a wallet,
+dashboard or bot can call it directly instead of shelling out. Publish a JSON Schema for the output, so
+consumers can validate what they receive.</p>
+<p><em>How the beta is tested.</em> Import tests that exercise the public API from a clean interpreter with no
+side effects; a JSON Schema validation test asserting a real run validates against the published schema; a
+test that a changed output shape fails the schema check rather than passing silently; and a test that the
+module performs no network call at import time.</p>
+<p><em>Deliverable.</em> Documented public API, published JSON Schema, a 20-line usage example in the README, and
+<code>INTEGRATIONS.md</code> listing known consumers.</p>
+<p><strong>Subtotal 4a: $1,500</strong></p>
+<h3>4b. Maintenance — minimum 6 months</h3>
+<p><strong>Total maintenance budget: $600 · monthly: $100 · 6 months</strong></p>
+<p>Each month is one milestone, paid as a one-month portion on completion. Maintenance includes: issues
+triaged and answered within 7 days; security-relevant issues answered within 48 hours; RPC behaviour
+changes tracked and fixed; dependency-free guarantee preserved (no third-party packages admitted); and a
+monthly health run against mainnet to confirm the tool still works, reported as a one-line status in the
+repository. If a Solana RPC change breaks the tool, restoring it counts as maintenance rather than new
+work.</p>
+<h3>4c. User Adoption</h3>
+<p><strong>Total adoption budget: $900.</strong> Each metric is its own milestone; every 25% of a target reached pays 25%
+of that milestone's amount.</p>
+<p><strong>Adoption Metric 1 — 100 unique repository clones in 30 days — $300</strong></p>
+<p><em>Target:</em> 100 unique clones within 30 days of the v1.0 release.
+<em>Tracking:</em> GitHub repository traffic API (<code>/repos/{owner}/{repo}/traffic/clones</code>), which reports unique
+cloners per day. Auditable by the Foundation independently; I will attach the raw JSON response.</p>
+<p><strong>Adoption Metric 2 — 3 documented third-party integrations or embeds — $400</strong></p>
+<p><em>Target:</em> three distinct projects consuming the tool — importing the library, embedding the JSON output in
+a dashboard, or running it in an operations bot. Each must be publicly verifiable (a repository, a live
+page, or a public post) and listed in <code>INTEGRATIONS.md</code> with the integration date.
+<em>Tracking:</em> <code>INTEGRATIONS.md</code> in the repository, each entry with a link and a one-line description. I will
+not count private or unverifiable uses, and I will not count my own projects.</p>
+<p><strong>Adoption Metric 3 — Indonesian-language article and community reach — $200</strong></p>
+<p><em>Target:</em> one article published on Medium or Substack in Indonesian explaining validator commission and
+stake concentration using real mainnet figures, plus five documented community mentions (forum post,
+Telegram group share, or newsletter inclusion).
+<em>Tracking:</em> article URL live and public; five mention links listed in the repository. Readership numbers
+reported as observed, not estimated.</p>
+<h3>Milestone Summary Table</h3>
 <table>
 <thead>
 <tr>
-<th>Condition</th>
-<th>Behaviour</th>
+<th>#</th>
+<th>Milestone / Deliverable</th>
+<th>Success Criteria</th>
+<th>Amount (USD)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>RPC reachable</td>
-<td>exit 0, 24 metrics</td>
+<td>0</td>
+<td>Data collector + 24 metric core</td>
+<td>Already delivered and public before application — not billed</td>
+<td>$0</td>
 </tr>
 <tr>
-<td>DNS failure / host gone</td>
-<td><code>GAGAL: getHealth: gagal setelah 3 percobaan</code>, exit 1</td>
+<td>1</td>
+<td>Cross-epoch time series + diff mode (Beta C1)</td>
+<td>≥30-epoch CSV committed, SCHEMA.md published, 5 new tests passing, <code>--diff</code> exits non-zero with no prior epoch</td>
+<td>$800</td>
 </tr>
 <tr>
-<td>Endpoint alive, wrong path (HTTP 405)</td>
-<td><code>GAGAL: getHealth: HTTP 405</code>, exit 1</td>
+<td>2</td>
+<td>Importable library API + JSON Schema (Beta C2)</td>
+<td>Documented API, published schema, real run validates against it, 20-line example in README</td>
+<td>$700</td>
 </tr>
 <tr>
-<td>HTTP 429 rate limit</td>
-<td>exponential backoff, 3 attempts, then exit 1</td>
+<td>3</td>
+<td>Maintenance, month 1</td>
+<td>Issues answered ≤7 days, mainnet health run reported</td>
+<td>$100</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Maintenance, month 2</td>
+<td>Same</td>
+<td>$100</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Maintenance, month 3</td>
+<td>Same</td>
+<td>$100</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Maintenance, month 4</td>
+<td>Same</td>
+<td>$100</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Maintenance, month 5</td>
+<td>Same</td>
+<td>$100</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Maintenance, month 6</td>
+<td>Same</td>
+<td>$100</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Adoption A1 — 100 unique clones / 30 days</td>
+<td>GitHub traffic API shows ≥100 unique cloners</td>
+<td>$300</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Adoption A2 — 3 third-party integrations</td>
+<td>Three public, verifiable consumers in INTEGRATIONS.md</td>
+<td>$400</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Adoption A3 — Article + community reach</td>
+<td>Indonesian article live + 5 documented mentions</td>
+<td>$200</td>
 </tr>
 </tbody>
 </table>
-<p>A metric that cannot be fetched is never fabricated. In monitoring, a wrong number is worse than no
-number.</p>
-<h2>6. Milestones and deliverables</h2>
-<h3>Milestone 3 — Cross-epoch time series and reporting · $1,500 · 10 days</h3>
-<p><strong>Build.</strong> Append each run to a rolling CSV with a documented schema; compute epoch-over-epoch deltas for
-delinquent count, total stake, concentration thresholds, and commission distribution; emit a copy-paste
-text report formatted for Telegram or Discord.</p>
-<p><strong>Acceptance criteria.</strong>
-1. A CSV containing at least 30 consecutive epochs, committed to the repository.
-2. <code>SCHEMA.md</code> documenting every column, its unit, and its source RPC field.
-3. A <code>--diff</code> mode that prints change versus the previous recorded epoch, and exits non-zero if the
-   previous epoch is missing rather than silently comparing against nothing.
-4. Report output renders correctly in both Telegram and Discord without formatting escapes.
-5. At least 6 additional unit tests covering delta computation and schema stability.</p>
-<h3>Milestone 4 — Release and adoption · $1,500 · 6 days</h3>
-<p><strong>Build.</strong> Bilingual documentation, one Indonesian-language article, demo video.</p>
-<p><strong>Acceptance criteria.</strong>
-1. README in English and Indonesian, both complete — not a partial translation.
-2. One article published on Medium or Substack in Indonesian, explaining validator commission and stake
-   concentration using real mainnet figures, with the tool linked.
-3. A 3-minute demo video showing a live run and reading the output.
-4. At least 100 unique repository clones over 30 days, measured via GitHub traffic data (auditable by the
-   Foundation).
-5. Tagged v1.0 release.</p>
-<h2>7. Budget</h2>
-<table>
-<thead>
-<tr>
-<th>Item</th>
-<th>Cost</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Software licenses</td>
-<td>$0 — Python stdlib, MIT</td>
-</tr>
-<tr>
-<td>Hosting / infrastructure</td>
-<td>$0 — public RPC, static HTML</td>
-</tr>
-<tr>
-<td>Third-party APIs</td>
-<td>$0 — none by design</td>
-</tr>
-<tr>
-<td>Engineering: Milestone 3</td>
-<td>$1,500</td>
-</tr>
-<tr>
-<td>Engineering + documentation: Milestone 4</td>
-<td>$1,500</td>
-</tr>
-<tr>
-<td><strong>Total</strong></td>
-<td><strong>$3,000</strong></td>
-</tr>
-</tbody>
-</table>
-<p>Milestones 1 and 2 (data collector, 24 metrics, entity extraction, test suite) were completed at my own
-cost <strong>before</strong> this application and are already public. The grant funds only the remaining work.</p>
-<h2>8. Maintenance and sustainability</h2>
-<p>After the grant, the tool requires no operating budget: no paid API, no server, no state. It continues to
-work as long as the public RPC exists, and anyone can fork it. I will maintain it as long as it is used,
-with a stated support expectation: issues answered within 7 days, security-relevant issues within 48 hours.</p>
-<p>I am not monetizing this. There is no paid tier, no hosted service, and no plan to add one.</p>
-<h2>9. Security considerations specific to this tool</h2>
-<p>Stated because tooling that touches validator data can mislead if careless:</p>
+<p><strong>Total: $3,000</strong> — matches Total Amount Requested.</p>
+<hr />
+<h2>5. Acknowledgements</h2>
 <ul>
-<li>The tool is <strong>read-only</strong>. It signs nothing, sends no transactions, holds no keys.</li>
-<li>It uses <strong>no third-party indexer</strong>, so there is no trust placed in an intermediary's numbers — every
-  figure derives from the node's own RPC response.</li>
-<li>It reports <code>rpc_health</code> alongside the data so a degraded node is visible rather than silently producing
-  a plausible-looking report from stale state.</li>
-<li>Delinquency and commission are read directly from <code>getVoteAccounts</code>; they are not inferred.</li>
+<li><strong>Yes</strong> — The project will release a published production version (tagged v1.0) by the end of the grant
+  agreement.</li>
+<li><strong>Yes</strong> — The project will be completely public and open-source (MIT, no paid tier, no withheld
+  features).</li>
+<li><strong>Yes</strong> — The team agrees to at least 6 months of maintenance, as described in 4b.</li>
+<li><strong>Yes</strong> — The team agrees to meet quantifiable user-adoption metrics, as described in 4c.</li>
 </ul>
-<h2>10. Limitations, stated plainly</h2>
+<hr />
+<h2>Appendix — Limitations, stated plainly</h2>
+<p>Included because a reviewer will look for these, and because a tool that touches stake data can mislead
+if its limits are not stated.</p>
 <ul>
-<li>The metrics are only as fresh as the RPC endpoint's view. The tool reports the slot it read.</li>
-<li>Concentration measures stake distribution, not control — it does not model client diversity, data-center
-  concentration, or operator overlap.</li>
-<li>Commission is the on-chain declared value; it does not capture side arrangements between operators and
+<li>Metrics are only as fresh as the RPC endpoint's view. The tool reports the slot it read, so a stale
+  report is visible as stale rather than silent.</li>
+<li>Concentration measures stake distribution, not control. It does not model client diversity, data-centre
+  concentration, or operator overlap between validators.</li>
+<li>Commission is the on-chain declared value. It does not capture side arrangements between operators and
   delegators.</li>
 <li>The analysis is portable to other chains in principle. It is built for Solana first because the RPC
   surface makes a zero-cost public good viable here, and because the need is concrete here now.</li>
+<li>I am new to building on Solana specifically. The adjacent experience is real and the prototype is
+  running; I state this rather than let a reviewer discover it.</li>
 </ul>
-<h2>11. Links</h2>
+<h2>Appendix — Links</h2>
 <ul>
 <li>Repository: https://github.com/agilsagita/solana-validator-health</li>
 <li>Profile: https://github.com/agilsagita</li>
