@@ -1,0 +1,169 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>62 Validator Solana Memungut Komisi 100%</title>
+<style>
+:root{--bg:#0b0f14;--card:#121821;--fg:#e6edf3;--dim:#8b949e;--mint:#7ee787;--line:#1f2937;--warn:#ffa657}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;padding:0}
+.wrap{max-width:820px;margin:0 auto;padding:28px 20px 80px}
+h1{font-size:26px;line-height:1.25;margin:8px 0 6px;letter-spacing:-.02em}
+h2{font-size:19px;margin:36px 0 10px;padding-top:18px;border-top:1px solid var(--line);color:var(--mint)}
+h2:first-of-type{border-top:none}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:5px 0}
+a{color:#79c0ff;word-break:break-all}
+code{background:#1b2230;padding:2px 6px;border-radius:5px;font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5d6ff;word-break:break-word}
+pre{background:#0d1117;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:12px 0}
+pre code{background:none;padding:0;color:#c9d1d9;font-size:13.5px;white-space:pre-wrap;word-break:break-word}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#161d27;font-weight:600}
+strong{color:#fff}
+hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+blockquote{border-left:3px solid var(--mint);margin:14px 0;padding:2px 0 2px 14px;color:var(--dim)}
+.bar{position:sticky;top:0;background:rgba(11,15,20,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 20px;font-size:13px;color:var(--dim);z-index:9}
+</style></head><body>
+<div class="bar">Artikel siap terbit · Medium / Substack</div>
+<div class="wrap"><h1>62 Validator Solana Memungut Komisi 100%. Delegatornya Dapat Nol.</h1>
+<p><em>Angka di artikel ini diambil langsung dari JSON-RPC publik Solana pada 6 Desember 2026, epoch 1106.
+Semuanya bisa Anda reproduksi sendiri dengan satu perintah — caranya ada di bagian akhir.</em></p>
+<hr />
+<p>Kalau Anda menaruh SOL di staking, ada satu angka yang menentukan apakah Anda dibayar atau tidak:
+<strong>komisi validator</strong>. Dan angka itu, di sebagian besar antarmuka staking, tidak ditampilkan sebagai
+sesuatu yang perlu Anda pedulikan.</p>
+<p>Saya menarik data seluruh validator Solana lewat RPC publik. Hasilnya:</p>
+<table>
+<thead>
+<tr>
+<th>Metrik</th>
+<th>Nilai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Validator aktif</td>
+<td>637</td>
+</tr>
+<tr>
+<td>Validator delinquent</td>
+<td>37 (5,49%)</td>
+</tr>
+<tr>
+<td>Total stake</td>
+<td>415,8 juta SOL</td>
+</tr>
+<tr>
+<td>Validator komisi 0%</td>
+<td>210</td>
+</tr>
+<tr>
+<td>Validator komisi &gt;10%</td>
+<td>66</td>
+</tr>
+<tr>
+<td><strong>Validator komisi 100%</strong></td>
+<td><strong>62</strong></td>
+</tr>
+<tr>
+<td>Median komisi</td>
+<td>5%</td>
+</tr>
+</tbody>
+</table>
+<p>Enam puluh dua validator memungut seluruh reward staking. Delegator di sana menerima nol.</p>
+<h2>Kenapa ini penting, dan kenapa ini tidak selalu jahat</h2>
+<p>Sebelum saya lanjut, saya perlu jujur soal satu hal: <strong>komisi 100% bukan otomatis penipuan.</strong></p>
+<p>Ada validator yang memang sengaja memasang komisi 100% karena seluruh stake di situ milik mereka sendiri
+— vote account pribadi, atau akun yang dipakai untuk keperluan internal operator. Dalam kasus itu, komisi
+100% tidak merugikan siapa pun, karena tidak ada delegator luar di dalamnya.</p>
+<p>Masalahnya: <strong>Anda tidak bisa membedakan keduanya dari antarmuka staking biasa.</strong> Yang Anda lihat adalah
+validator dengan APY, skor, dan peringkat. Tidak ada yang memberi tahu bahwa di validator tertentu, bagian
+Anda dari reward adalah nol.</p>
+<p>Itu bukan tuduhan terhadap operator. Itu masalah informasi.</p>
+<h2>Yang benar-benar merugikan: delinquent yang juga komisi 100%</h2>
+<p>Dari data yang sama, ini daftar validator delinquent terbesar:</p>
+<table>
+<thead>
+<tr>
+<th>Stake</th>
+<th>Komisi</th>
+<th>Vote account</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>129.226 SOL</td>
+<td>5%</td>
+<td><code>3r5ZXC1yFqMmk8VwDdUJbEdPmZ8KZvEkzd5ThEYRetTk</code></td>
+</tr>
+<tr>
+<td>93.434 SOL</td>
+<td>4%</td>
+<td><code>H1kyn75BFTXr8QRmToRRvuEEmYan5n6M5APyfhMLau3b</code></td>
+</tr>
+<tr>
+<td>82.885 SOL</td>
+<td>0%</td>
+<td><code>Node56Cr7y4Udym2vPt9DsRbWcBL29JivsGh2drpbKb</code></td>
+</tr>
+<tr>
+<td><strong>24.366 SOL</strong></td>
+<td><strong>100%</strong></td>
+<td><code>1234LB7uvDC23rdCQoK8C3jNwnovUNyeKxz8wC3dghJ5</code></td>
+</tr>
+<tr>
+<td>5.249 SOL</td>
+<td>0%</td>
+<td><code>sShosKd6uA5c1ZpVMxdsE6do13TLRWSMYsXbSMmNC77</code></td>
+</tr>
+</tbody>
+</table>
+<p>Baris keempat adalah kombinasi terburuk yang mungkin: validator tidak menghasilkan blok (delinquent),
+<strong>dan</strong> memungut 100% komisi. Ada 24.366 SOL — sekitar 1,39 juta dolar pada harga SOL $57,12 — yang
+tertahan di sana tanpa menghasilkan reward untuk pemiliknya.</p>
+<p>Apakah itu kesalahan konfigurasi, validator yang mati dan stake-nya belum dipindahkan, atau memang sengaja?
+Saya tidak tahu, dan saya tidak akan menebak. Yang bisa saya katakan: stake sebesar itu tidak mendapat
+imbalan, dan pemiliknya mungkin tidak menyadarinya.</p>
+<h2>Konsentrasi: 18 validator memegang sepertiga jaringan</h2>
+<p>Angka lain yang jarang muncul sebagai satu kalimat:</p>
+<ul>
+<li><strong>18 validator</strong> menguasai 33% stake</li>
+<li><strong>39 validator</strong> menguasai 50%</li>
+<li><strong>75 validator</strong> menguasai 66%</li>
+<li>10 validator teratas memegang <strong>24,78%</strong></li>
+</ul>
+<p>Dari 637 validator aktif, sepertiga kekuatan ekonomi jaringan ada di tangan 18 entitas. Ini bukan angka
+yang buruk bila dibandingkan banyak jaringan lain — Solana cukup terdesentralisasi untuk ukurannya. Tapi
+ini angka yang perlu dilihat, bukan diasumsikan.</p>
+<p>Kenapa konsentrasi penting untuk Anda sebagai delegator? Karena stake yang mengikuti marketing, bukan
+performa, memperkuat entitas yang sudah besar dan melemahkan validator kecil yang sebenarnya sehat. Dalam
+jangka panjang, itu menaikkan risiko jaringan — dan risiko jaringan adalah risiko Anda juga.</p>
+<h2>Apa yang bisa Anda lakukan, dengan data yang Anda punya sendiri</h2>
+<p>Tiga hal, semuanya gratis:</p>
+<p><strong>1. Cek komisi sebelum delegate.</strong> Sebagian besar wallet menampilkannya, tapi sering terkubur. Kalau
+validator yang Anda pilih komisinya di atas 10%, tanyakan pada diri sendiri apakah performanya cukup
+membenarkan itu.</p>
+<p><strong>2. Jangan biarkan stake Anda di validator delinquent.</strong> Validator delinquent tidak menghasilkan reward.
+Kalau validator Anda masuk daftar itu dalam beberapa epoch berturut-turut, pindahkan stake Anda.</p>
+<p><strong>3. Lihat angka agregatnya, bukan hanya halaman validator Anda.</strong> Pertanyaan "berapa banyak stake yang
+tertahan di validator bermasalah" hanya bisa dijawab kalau ada yang menghitungnya.</p>
+<h2>Cara memverifikasi semua angka di atas</h2>
+<p>Saya menulis alat kecil untuk ini. Python, tanpa dependensi, hanya membaca RPC publik:</p>
+<pre><code class="language-bash">git clone https://github.com/agilsagita/solana-validator-health
+cd solana-validator-health
+python3 validator_health.py
+</code></pre>
+<p>Outputnya 24 metrik, termasuk semua angka di artikel ini. Ada juga mode <code>--json</code> dan <code>--html</code> kalau Anda
+ingin mengolahnya sendiri atau memasangnya di dashboard.</p>
+<p>Alat ini <strong>tidak</strong> memberi tahu Anda validator mana yang harus dipilih. Itu keputusan Anda, dan alat yang
+mengaku tahu jawabannya sebaiknya Anda curigai. Yang alat ini lakukan adalah memastikan Anda melihat angka
+yang selama ini tersembunyi di balik halaman per-validator.</p>
+<hr />
+<p><strong>Catatan metodologi.</strong> Angka diambil dari <code>getVoteAccounts</code> dan <code>getEpochInfo</code> di
+<code>api.mainnet-beta.solana.com</code> pada epoch 1106, 6 Desember 2026. Stake dihitung dari <code>activatedStake</code> yang
+dilaporkan node. Komisi adalah nilai yang dideklarasikan on-chain, bukan hasil pengukuran aktual. Angka
+bergerak setiap epoch — kalau Anda menjalankan alatnya sekarang, hasilnya akan sedikit berbeda, dan itu
+normal.</p>
+<p><strong>Tentang penulis.</strong> Agil Bayu Sagita mengoperasikan infrastruktur jaringan untuk PT Semesta Multitekno
+Indonesia dan menulis alat monitoring open-source. Alat di artikel ini berlisensi MIT.</p></div></body></html>
